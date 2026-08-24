@@ -1,9 +1,9 @@
-import type { NextConfig } from "next";
+import type {NextConfig} from 'next';
 
 const nextConfig: NextConfig = {
   reactStrictMode: false,
   output: 'export',
-  trailingSlash: true,
+  trailingSlash: true
 };
 
 export default nextConfig;
