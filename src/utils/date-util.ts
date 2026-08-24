@@ -39,7 +39,7 @@ const getMonthLastDay = (date: any) => {
   return date && dayjs(date).isValid() && dayjs(date).daysInMonth();
 };
 
-export default {
+const dateUtil = {
   format,
   isValid,
   add,
@@ -50,3 +50,5 @@ export default {
   DATE_FORMAT,
   DAY_FORMAT,
 };
+
+export default dateUtil;

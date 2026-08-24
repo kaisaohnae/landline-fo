@@ -1,6 +1,6 @@
 import {apiConfig} from '@/config/api-config';
 
-export default {
+const appService = {
   async setCounsel(json?: any) {
     const res = await apiConfig('/app/set-counsel', json || {});
     return res.data;
@@ -10,3 +10,5 @@ export default {
     return res.data;
   }
 };
+
+export default appService;

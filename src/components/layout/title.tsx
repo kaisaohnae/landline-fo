@@ -1,8 +1,7 @@
 import Head from 'next/head';
 
 export default function Title({title}: { title?: string }) {
-  // let pageTitle = `${title ? title + ' | ' : ''} landline-fo`;
-  let pageTitle = `landline`;
+  const pageTitle = title ? `${title} | landline` : 'landline';
   return (
     <Head>
       <title>{pageTitle}</title>

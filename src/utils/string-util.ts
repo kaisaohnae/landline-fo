@@ -4,7 +4,7 @@
  * @returns boolean
  */
 const isNumber = (number: string) => {
-  let num = Number(number);
+  const num = Number(number);
   return isNaN(num) == false;
 };
 
@@ -61,13 +61,13 @@ const toNumber = (str: string) => {
  * @returns string
  */
 const leadingZeros = (number: any, length: any) => {
-  var zero = "";
-  number = number.toString();
+  let zero = "";
+  const str = number.toString();
 
-  if (number.length < length) {
-    for (var i = 0; i < length - number.length; i++) zero += "0";
+  if (str.length < length) {
+    for (let i = 0; i < length - str.length; i++) zero += "0";
   }
-  return zero + number;
+  return zero + str;
 };
 
 const asyncTime = () => {
@@ -83,7 +83,7 @@ const restoreXSS = (str: string) => {
   return str;
 };
 
-export default {
+const stringUtil = {
   isNumber,
   isObject,
   isArray,
@@ -93,3 +93,5 @@ export default {
   restoreXSS,
   asyncTime,
 };
+
+export default stringUtil;

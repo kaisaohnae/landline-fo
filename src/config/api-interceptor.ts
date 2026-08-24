@@ -2,7 +2,7 @@ import axios, {AxiosInstance, AxiosError} from 'axios';
 import loadingStore from '@/components/store/loading-store';
 import useAlertStore from "@/store/use-alert-store";
 
-let baseURL = process.env.NEXT_PUBLIC_API_URL;
+const baseURL = process.env.NEXT_PUBLIC_API_URL;
 
 const {startLoading, stopLoading} = loadingStore.getState();
 const {showAlert, hideAlert} = useAlertStore.getState();

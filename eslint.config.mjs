@@ -12,17 +12,32 @@ const compat = new FlatCompat({
 const eslintConfig = [
   ...compat.extends('next/core-web-vitals', 'next/typescript'),
   {
-    files: ['**/*.ts', '**/*.tsx'], // TypeScript 파일 규칙 추가
+    files: ['**/*.ts', '**/*.tsx'],
     rules: {
-      '@typescript-eslint/no-explicit-any': 'off', // no-explicit-any 규칙 비활성화
-      '@typescript-eslint/no-unused-vars': 'off',
-      'no-unused-vars': 'warn', // no-unused-vars 경고로 설정
-    },
+      '@typescript-eslint/no-explicit-any': 'off',
+      // base no-unused-vars mis-flags TS interface/type params; use the TS-aware rule
+      'no-unused-vars': 'off',
+      '@typescript-eslint/no-unused-vars': [
+        'warn',
+        {
+          argsIgnorePattern: '^_',
+          varsIgnorePattern: '^_',
+          caughtErrorsIgnorePattern: '^_'
+        }
+      ]
+    }
   },
   {
-    files: ['**/*.js', '**/*.jsx'], // JavaScript 파일 규칙 추가
+    files: ['**/*.d.ts'],
     rules: {
-      'no-unused-vars': 'warn' // no-unused-vars 경고로 설정
+      '@typescript-eslint/no-unused-vars': 'off',
+      '@typescript-eslint/no-empty-object-type': 'off'
+    }
+  },
+  {
+    files: ['**/*.js', '**/*.jsx'],
+    rules: {
+      'no-unused-vars': 'warn'
     }
   }
 ];

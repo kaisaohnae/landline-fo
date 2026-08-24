@@ -1,4 +1,4 @@
-export default [
+const mainVisualSubList = [
     {url : process.env.NEXT_PUBLIC_IMG_HOST + '/img/visual/large/a1.png'},
     {url : process.env.NEXT_PUBLIC_IMG_HOST + '/img/visual/large/a6.png'},
     {url : process.env.NEXT_PUBLIC_IMG_HOST + '/img/visual/large/i3.png'},
@@ -10,4 +10,6 @@ export default [
     {url : process.env.NEXT_PUBLIC_IMG_HOST + '/img/visual/large/ac4.png'},
     {url : process.env.NEXT_PUBLIC_IMG_HOST + '/img/visual/large/a5.png'},
     {url : process.env.NEXT_PUBLIC_IMG_HOST + '/img/visual/large/i6.png'},
-]
+];
+
+export default mainVisualSubList;

@@ -10,27 +10,21 @@ type Props = {
 export default function OrgValidator({onReady}: Props) {
   const router = useRouter();
 
-  const onReadyCheck = async () => {
-    try {
-      onReady();
-    } catch (error) {
-      console.error('Error fetching data:', error);
-      // 실패 시 처리 로직
-      router.push({
-        pathname: '/error',
-        query: {cd: 'fetch-error'}
-      });
-    }
-  };
-
-  useEffect(() => {
-  }, []);
-
   useEffect(() => {
     const refresh = async () => {
-      await onReadyCheck();
+      try {
+        onReady();
+      } catch (error) {
+        console.error('Error fetching data:', error);
+        router.push({
+          pathname: '/error',
+          query: {cd: 'fetch-error'}
+        });
+      }
     };
     refresh().then();
+    // mount once on page load / navigation entry
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return null;
