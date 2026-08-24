@@ -1,11 +1,8 @@
 'use client';
 
 import React, { ReactElement, useEffect, useRef } from 'react';
-import mainVisualList from '@/data/main-visual-list';
 import SwiperCore from 'swiper';
 import { Autoplay, Navigation, Pagination } from 'swiper/modules';
-
-SwiperCore.use([Navigation, Pagination, Autoplay]);
 
 export default function MainVisual(): ReactElement {
   const ready = useRef(false);
@@ -16,6 +13,7 @@ export default function MainVisual(): ReactElement {
     if (!ready.current) {
       ready.current = true;
       swiperInstance.current = new SwiperCore(swiperContainerRef.current as HTMLElement, {
+        modules: [Navigation, Pagination, Autoplay],
         loop: true,
         slidesPerView: 1,
         autoplay: { delay: 5500, disableOnInteraction: false },
